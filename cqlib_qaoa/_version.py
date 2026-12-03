@@ -16,9 +16,9 @@
 import os
 import sys
 
-if sys.version_info < (3, 10, 0):  # pragma: no cover
+if sys.version_info < (3, 11, 0):  # pragma: no cover
     raise SystemError(
-        "cqlib requires Python 3.10 or higher. \n"
+        "cqlib-qaoa requires Python 3.11 or higher. \n"
         "Please upgrade your Python version to continue using this library. \n"
         "You can download the latest version of Python at https://www.python.org/downloads/\n"
     )

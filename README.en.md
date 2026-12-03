@@ -7,7 +7,7 @@ This project is a QAOA quantum algorithm package based on **[Cqlib](https://gith
 
 ## Installation
 
-Requirements: Python 3.10 or later.
+Requirements: Python 3.11 or later.
 
 Install `cqlib-qaoa` using pip:
 

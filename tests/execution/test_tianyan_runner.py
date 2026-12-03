@@ -66,17 +66,17 @@ class FakeTask:
         self.results = results
         self.wait_calls = []
 
-    def wait(self, timeout_secs, poll_interval_secs):
+    def wait(self, timeout=120.0, poll_interval=5.0):
         self.wait_calls.append(
-            {"timeout_secs": timeout_secs, "poll_interval_secs": poll_interval_secs}
+            {"method": "wait", "timeout": timeout, "poll_interval": poll_interval}
         )
         return list(self.results)
 
-    def wait_raw(self, timeout_secs, poll_interval_secs):
-        return self.wait(
-            timeout_secs=timeout_secs,
-            poll_interval_secs=poll_interval_secs,
+    def wait_raw(self, timeout=120.0, poll_interval=5.0):
+        self.wait_calls.append(
+            {"method": "wait_raw", "timeout": timeout, "poll_interval": poll_interval}
         )
+        return list(self.results)
 
 
 class FakeExecutionResult:
@@ -186,6 +186,9 @@ def test_run_simulator_no_compile(monkeypatch):
     assert submit.mapping_virtual_to_final is None
     assert submit.initial_layout is None
     assert submit.swap_mapping is None
+    assert submit.task_handle.wait_calls == [
+        {"method": "wait_raw", "timeout": 120.0, "poll_interval": 5.0}
+    ]
     assert single["probability"] == {"0": 0.6, "1": 0.4}
 
 
@@ -210,6 +213,9 @@ def test_run_hardware_with_compile_inferred(monkeypatch):
     assert submit.mapping_virtual_to_final is None
     assert submit.initial_layout == "INIT_LAYOUT"
     assert submit.swap_mapping == "COMPILE_STEPS"
+    assert submit.task_handle.wait_calls == [
+        {"method": "wait", "timeout": 120.0, "poll_interval": 5.0}
+    ]
     assert single["probability"] == {"0": 0.6, "1": 0.4}
 
 
