@@ -1,5 +1,5 @@
-cqlib>=2.0.0b1
-cqlib-tianyan>=0.1.0b1
+cqlib>=2.0.0
+cqlib-tianyan>=0.1.0
 matplotlib>=3.7.5
 networkx>=3.0
 numpy>=2.1.2

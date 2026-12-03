@@ -167,9 +167,9 @@ class TianYanRunner:
         simulators = {"tianyan_sw", "tianyan_sim", "tianyan_tn", "tianyan_tnn"}
 
         if self.machine.lower() in simulators:
-            results = task.wait_raw(timeout_secs=120.0, poll_interval_secs=5.0)
+            results = task.wait_raw(timeout=120.0, poll_interval=5.0)
         else:
-            results = task.wait(timeout_secs=120.0, poll_interval_secs=5.0)
+            results = task.wait(timeout=120.0, poll_interval=5.0)
             
         if not results:
             raise RuntimeError("Platform returned no results.")
